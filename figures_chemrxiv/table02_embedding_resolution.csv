@@ -1,0 +1,4 @@
+Representation,Dim,Metric,T_15,kNN10_purity,Probe_5fold_acc,Scaffold_hop_recall,Effective_rank
+"Tanimoto, ECFP4",1024,jaccard,0.84,0.185,0.283,0.172,601.3
+QuADMET-Former,256,cosine,0.97,0.159,0.206,0.164,88.2
+OffTarget-MPNN,532,cosine,0.951,0.682,0.765,0.558,157.8

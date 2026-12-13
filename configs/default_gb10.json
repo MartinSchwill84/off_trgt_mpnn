@@ -1,0 +1,30 @@
+{
+  "experiment_name": "off_trgt_mpnn_gb10_production",
+  "device": "cuda",
+  "enable_amp": true,
+  "num_confs": 3,
+  "plinder_max_per_cluster": 0,
+  "model": {
+    "d_model": 256,
+    "n_gpt_layers": 6,
+    "n_heads": 8,
+    "dropout": 0.10,
+    "num_global_fp_tokens": 4,
+    "max_atom_tokens": 96,
+    "max_pocket_seq_len": 32,
+    "prototype_bank_size": 100
+  },
+  "training": {
+    "seeds": [1, 2, 3, 4, 5],
+    "batch_size": 48,
+    "plinder_fraction": 0.50,
+    "epochs": 45,
+    "warmup_frozen_epochs": 10,
+    "steps_per_epoch": 600,
+    "lr": 3.0e-4,
+    "backbone_lr_mult": 0.10,
+    "weight_decay": 1.0e-2,
+    "grad_clip": 1.0,
+    "num_workers": 4
+  }
+}

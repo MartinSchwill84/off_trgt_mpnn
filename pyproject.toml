@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "off-trgt-mpnn"
+version = "0.1.0"
+description = "OffTarget-MPNN: SE(3) QuADMET-Former + ProteinMPNN + Prefix-Causal GPT + Contrastive Similarity MLP for Off-Target Pocket Sequence & TDC ADMET Prediction"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
+    "pandas>=2.0",
+    "rdkit>=2023.9.1",
+    "tqdm>=4.65",
+]
+
+[project.optional-dependencies]
+tdc = [
+    "requests",
+    "fuzzywuzzy",
+    "openpyxl",
+    "huggingface_hub",
+]
+test = [
+    "pytest>=7.4",
+]
+
+[project.scripts]
+off-trgt-stage-weights = "off_trgt_mpnn.cli:stage_weights_main"
+off-trgt-build-data = "off_trgt_mpnn.cli:build_data_main"
+off-trgt-train = "off_trgt_mpnn.cli:train_main"
+off-trgt-benchmark-tdc = "off_trgt_mpnn.cli:benchmark_tdc_main"
+off-trgt-predict = "off_trgt_mpnn.cli:predict_main"
+off-trgt-benchmark-bindingdb = "off_trgt_mpnn.cli:benchmark_bindingdb_main"
+off-trgt-figures = "off_trgt_mpnn.cli:figures_main"
+off-trgt-web = "off_trgt_mpnn.cli:web_main"
+off-trgt-package-releases = "off_trgt_mpnn.cli:package_releases_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

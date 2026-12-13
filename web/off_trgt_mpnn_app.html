@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OffTarget-MPNN Studio (BETA) — SMILES to 3D Off-Target Pocket Sequences, Affinities &amp; 22 TDC ADMET</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --ink: #1a1a1a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --blue: #2B5C8A;
+      --blue-dark: #1e4265;
+      --blue-bg: #eff6ff;
+      --orange: #D1783A;
+      --orange-bg: #fff7ed;
+      --teal: #3C8D83;
+      --teal-bg: #f0fdfa;
+      --plum: #8C5A8F;
+      --caution-bg: #fffbeb;
+      --caution-border: #f59e0b;
+      --caution-ink: #78350f;
+      --mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Liberation Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--border);
+      padding: 1.1rem 2rem;
+    }
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.2rem;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    header .sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 0.2rem;
+    }
+    header .cite-line {
+      color: var(--subtle);
+      font-size: 0.8rem;
+      margin-top: 0.22rem;
+    }
+    .hw-badge {
+      background: var(--blue-bg);
+      border: 1px solid #bfdbfe;
+      color: var(--blue-dark);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: var(--mono);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 1380px;
+      margin: 1.25rem auto;
+      padding: 0 1.5rem 3.5rem;
+    }
+
+    .caution-banner {
+      background: var(--caution-bg);
+      border: 1px solid var(--caution-border);
+      border-left: 4px solid var(--caution-border);
+      color: var(--caution-ink);
+      border-radius: 8px;
+      padding: 0.75rem 1.1rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.84rem;
+    }
+    .caution-banner strong { color: #92400e; }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-subtle {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .card h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.05rem;
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.55rem;
+    }
+    .card h3 {
+      margin: 0 0 0.65rem;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 82px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.65rem 0.85rem;
+      font-family: var(--mono);
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .presets span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 0.2rem;
+    }
+    button, select {
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 0.44rem 0.8rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    button:hover {
+      border-color: var(--blue);
+      background: var(--blue-bg);
+    }
+    button.primary {
+      background: var(--blue);
+      border-color: var(--blue-dark);
+      font-weight: 600;
+      padding: 0.5rem 1.2rem;
+      color: #ffffff;
+    }
+    button.primary:hover { background: var(--blue-dark); }
+    button.primary:disabled { opacity: 0.55; cursor: wait; }
+    .preset-btn {
+      font-size: 0.77rem;
+      padding: 0.28rem 0.6rem;
+      background: var(--surface);
+    }
+    .mini-btn {
+      font-size: 0.73rem;
+      padding: 0.2rem 0.5rem;
+      background: var(--surface);
+    }
+    .status-bar {
+      margin-top: 0.6rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .error-box {
+      background: #fef2f2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    /* TOP OVERVIEW: Structure + Leiden Target Profile + ADMET Table */
+    .top-summary-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.2rem;
+      align-items: start;
+      margin-bottom: 1.2rem;
+    }
+    @media (max-width: 960px) {
+      .top-summary-grid { grid-template-columns: 1fr; }
+    }
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 195px;
+      margin-bottom: 0.7rem;
+    }
+    .svg-box svg { max-width: 100%; height: auto; }
+    .kv-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .kv-item {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+    }
+    .kv-item .k {
+      font-size: 0.7rem;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+    .kv-item .v {
+      font-family: var(--mono);
+      font-size: 0.81rem;
+      word-break: break-all;
+      margin-top: 0.1rem;
+      color: var(--ink);
+    }
+
+    .bar-row { margin-bottom: 0.44rem; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 0.14rem;
+      color: var(--ink);
+    }
+    .bar-track {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 99px;
+    }
+
+    /* ADMET TABLE ON TOP */
+    .admet-cats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .admet-cat-box {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+    }
+    .admet-cat-box h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.8rem;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.28rem;
+    }
+    .admet-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.79rem;
+      padding: 0.24rem 0;
+      border-bottom: 1px dashed var(--border-light);
+      gap: 0.4rem;
+    }
+    .admet-line:last-child { border-bottom: none; }
+    .admet-ep-name { color: var(--ink); font-weight: 500; }
+    .admet-ep-unit { color: var(--subtle); font-size: 0.71rem; }
+    .admet-val { font-family: var(--mono); font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+    /* SPECIFIC TARGETS & SEQUENCES TABLE BELOW */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.6rem 0.65rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+    th {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      background: var(--surface);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+    tr:last-child td {
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .seq-mono {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      letter-spacing: 0.04em;
+      line-height: 1.48;
+      word-break: break-all;
+    }
+    .aa-match { color: #15803d; font-weight: 700; background: #dcfce7; padding: 0 1px; border-radius: 2px; }
+    .aa-diff { color: #475569; }
+    .pill {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-family: var(--mono);
+      font-weight: 600;
+    }
+    .pill-potent { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .pill-mod { background: var(--orange-bg); color: #9a3412; border: 1px solid #fdba74; }
+    .pill-weak { background: var(--surface-alt); color: #334155; border: 1px solid var(--border); }
+    .pill-cl { background: var(--blue-bg); color: var(--blue-dark); border: 1px solid #bfdbfe; }
+
+    /* GLOSSARY & REQUIREMENTS */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    @media (max-width: 960px) {
+      .doc-grid { grid-template-columns: 1fr; }
+    }
+    .glossary-list dt {
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+    }
+    .glossary-list dd {
+      margin: 0.15rem 0 0 0;
+      color: var(--muted);
+      font-size: 0.81rem;
+    }
+    pre.code-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      overflow-x: auto;
+      color: var(--ink);
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--subtle);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { font-size: 11.5px; }
+      .card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-block">
+        <img src="/assets/logo.jpeg" alt="OffTarget-MPNN Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>OffTarget-MPNN Local Research Studio <span class="pill pill-mod" style="vertical-align:middle; margin-left:0.35rem;">BETA v0.1</span></h1>
+          <div class="sub">Unified <em>SE</em>(3) QuADMET-Former + Vanilla ProteinMPNN + Prefix-Causal GPT + Contrastive Similarity &amp; Imputation MLP</div>
+          <div class="cite-line">
+            <strong>Reference:</strong> Schwill, M. (2026). <em>Exploratory off-target prediction for small molecule compounds for human safety prediction in SE(3) Equivariant MPNN Transformer</em> (<code>off_trgt_mpnn</code>). Contact: <a href="mailto:Schwill84@gmail.com">Schwill84@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <div id="hwBadge" class="hw-badge">Connecting to local engine...</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="caution-banner">
+      <strong>Preliminary Beta &amp; Pre-Review ChemRxiv Submission — Interpret Results with Caution:</strong>
+      <code>off_trgt_mpnn</code> is an exploratory computational research model trained on a homogeneously stratified 1,200-pocket core of
+      <a href="https://www.plinder.sh/" target="_blank" rel="noopener">PLINDER Tier-A</a> crystal complexes across 10
+      <a href="https://string-db.org/" target="_blank" rel="noopener">STRING-DB</a> Leiden functional protein classes and the 22-endpoint
+      <a href="https://tdcommons.ai/benchmark/admet_group/overview/" target="_blank" rel="noopener">Therapeutics Data Commons (TDC) ADMET</a> benchmark group.
+      Predictions are intended strictly for hypothesis generation and prioritization; validate all predicted off-target interactions and safety endpoints experimentally.
+    </div>
+
+    <!-- INPUT PANEL -->
+    <div class="card no-print">
+      <h2>
+        <span>Input Small-Molecule SMILES (one compound per line; optional name after space or tab)</span>
+        <span style="display:flex; gap:0.5rem;">
+          <button id="btnDownloadJson" style="display:none;" onclick="downloadJSON()">Export Full JSON</button>
+          <button id="btnDownloadCsv" style="display:none;" onclick="downloadCSV()">Export Summary CSV</button>
+          <button id="btnPrintPdf" style="display:none;" onclick="window.print()">Print / Save PDF</button>
+        </span>
+      </h2>
+      <textarea id="smilesInput" spellcheck="false">Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1  Imatinib</textarea>
+      <div class="controls">
+        <div class="presets">
+          <span>Examples:</span>
+          <button class="preset-btn" onclick="setPreset('Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1  Imatinib')">Imatinib (Kinase)</button>
+          <button class="preset-btn" onclick="setPreset('COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1CCOCC1  Gefitinib')">Gefitinib (EGFR)</button>
+          <button class="preset-btn" onclick="setPreset('CCC(=O)NS(=O)(=O)c1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(Cl)cc4)cc23)c1F  Vemurafenib')">Vemurafenib (BRAF)</button>
+          <button class="preset-btn" onclick="setPreset('Cc1nc(Nc2ncc(C(=O)Nc3c(C)cccc3Cl)s2)cc(N2CCN(CCO)CC2)n1  Dasatinib')">Dasatinib (Pan-TK)</button>
+          <button class="preset-btn" onclick="setPreset('Nc1cc(Cl)c(S(N)(=O)=O)cc1S(N)(=O)=O  Chloraminophenamide')">Sulfonamide (CA2)</button>
+          <button class="preset-btn" onclick="setPreset('Cc1ccc(-c2cc(C(F)(F)F)nn2-c2ccc(S(N)(=O)=O)cc2)cc1  Celecoxib')">Celecoxib (COX2/CA)</button>
+        </div>
+        <div style="display:flex; gap:0.6rem; align-items:center;">
+          <label for="topKSelect" style="font-size:0.83rem; color:var(--muted); font-weight:600;">Specific Targets:</label>
+          <select id="topKSelect">
+            <option value="3" selected>Top 3 Targets</option>
+            <option value="5">Top 5 Targets</option>
+            <option value="10">Top 10 Targets</option>
+          </select>
+          <button id="btnPredict" class="primary" onclick="runPrediction()">Run Off-Target &amp; ADMET Prediction</button>
+        </div>
+      </div>
+      <div id="statusBar" class="status-bar">Ready. Executes 100% locally on your machine (NVIDIA CUDA, Apple Silicon Metal MPS, or CPU) — no chemical structures leave your computer.</div>
+    </div>
+
+    <div id="errorBox" class="error-box"></div>
+
+    <!-- DYNAMIC PREDICTION RESULTS -->
+    <div id="resultsContainer"></div>
+
+    <!-- DOCUMENTATION, GLOSSARY, LEIDEN CLUSTERS, TDC DEFINITIONS & SYSTEM REQUIREMENTS -->
+    <div class="card" id="documentationSection">
+      <h2>
+        <span>Interpretation Guide, Glossary &amp; Reference Standards</span>
+        <span style="font-size:0.78rem; font-weight:400; color:var(--subtle);">External Standards:
+          <a href="https://www.plinder.sh/blog/background" target="_blank" rel="noopener">PLINDER 3D Pockets</a> &bull;
+          <a href="https://string-db.org/" target="_blank" rel="noopener">STRING-DB Functional Clusters</a> &bull;
+          <a href="https://tdcommons.ai/benchmark/admet_group/overview/" target="_blank" rel="noopener">TDC ADMET Benchmark Group</a>
+        </span>
+      </h2>
+
+      <div class="doc-grid">
+        <div class="card-subtle">
+          <h3>1. Glossary of Off-Target &amp; Sequence Outputs</h3>
+          <dl class="glossary-list">
+            <dt>Predicted pAffinity (&minus;log<sub>10</sub> M) &amp; Estimated K<sub>d</sub></dt>
+            <dd>Logarithmic molar binding potency trained against experimental <a href="https://www.plinder.sh/" target="_blank" rel="noopener">PLINDER</a> dissociation/inhibition constants (<code>pAffinity = 6.0</code> corresponds to <code>K<sub>d</sub> &approx; 1.0 &mu;M</code>; <code>7.0 &approx; 100 nM</code>; <code>8.0 &approx; 10 nM</code>; <code>&le; 4.8</code> indicates weak/basal background affinity <code>&ge; 16 &mu;M</code>).</dd>
+
+            <dt>Binding Probability &amp; Joint Compatibility (S<sup>joint</sup>)</dt>
+            <dd><code>S<sup>joint</sup> = &gamma; S<sup>MLP</sup> + (1 &minus; &gamma;) S<sup>GPT</sup></code> interpolates continuous pairwise Similarity-MLP compatibility with structured Prefix-GPT pocket latent cosine + Leiden log-likelihood. Binding Probability is the z-calibrated sigmoid score relative to the 1,200-pocket reference distribution.</dd>
+
+            <dt>STRING Leiden Functional Target Profile (CL1–CL10)</dt>
+            <dd>Predicted probability distribution and attention-imputed class <code>pAffinity</code> across 10 biological functional protein families derived from <a href="https://string-db.org/" target="_blank" rel="noopener">STRING-DB</a> Leiden network clustering and homologous Pfam pocket domains.</dd>
+
+            <dt>ProteinMPNN Pocket Sequence vs. Native Pocket Sequence</dt>
+            <dd>For each retrieved 3D <a href="https://www.plinder.sh/" target="_blank" rel="noopener">PLINDER</a> binding pocket (heavy-atom contact cutoff <code>6.5 &Aring;</code>), <strong>MPNN</strong> shows the amino-acid sequence decoded unconditionally from the 3D protein backbone by Vanilla <a href="https://www.science.org/doi/10.1126/science.add2187" target="_blank" rel="noopener">ProteinMPNN</a> (<code>v_48_020.pt</code>), while <strong>Native</strong> shows the wild-type PDB pocket residues (<span class="aa-match">green</span> = conserved residue). Use <em>Copy FASTA for BLASTp</em> to screen cross-species homologs via <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins" target="_blank" rel="noopener">NCBI BLASTp</a>.</dd>
+
+            <dt>Semantic Pocket ID [z<sub>1</sub>, z<sub>2</sub>, z<sub>3</sub>, z<sub>4</sub>] &amp; De Novo Motif</dt>
+            <dd><code>z<sub>1</sub> &in; [0..9]</code> indexes the primary STRING Leiden class (`CL1`–`CL10`), and <code>z<sub>2</sub>..z<sub>4</sub> &in; [0..31]</code> index 3-level residual-quantized ProteinMPNN pocket codes. The 18-AA <em>De Novo Motif</em> is an exploratory auxiliary readout decoded directly from <code>&lt;PKT_LATENT&gt;</code>; use the retrieved MPNN/Native target sequences for BLAST alignment.</dd>
+          </dl>
+        </div>
+
+        <div class="card-subtle">
+          <h3>2. STRING-DB Leiden Functional Protein Clusters (CL1–CL10)</h3>
+          <p style="margin:0 0 0.5rem; font-size:0.8rem; color:var(--muted);">
+            Derived from <a href="https://string-db.org/" target="_blank" rel="noopener">STRING-DB</a> Leiden clustering (<code>string_leiden_cluster_descriptions_sampling_group.tsv</code>) mapped onto <a href="https://www.plinder.sh/" target="_blank" rel="noopener">PLINDER</a> binding pockets (120 training/reference pockets per cluster):
+          </p>
+          <table style="font-size:0.77rem;">
+            <thead>
+              <tr><th>ID</th><th>Biological Pathway / Molecular Function</th><th>Exemplar Targets</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="pill pill-cl">CL1</span></td><td>Nucleotide &amp; primary metabolic enzymes</td><td>CA2, DHFR, PDE4D, PDK2</td></tr>
+              <tr><td><span class="pill pill-cl">CL2</span></td><td>Cell-surface receptor &amp; non-receptor tyrosine kinase signaling</td><td>EGFR, ABL1, MET, JAK2, SRC, KIT</td></tr>
+              <tr><td><span class="pill pill-cl">CL3</span></td><td>Chromatin remodeling, histone modification &amp; nuclear receptors</td><td>BRD4, HDAC2/8, ESR1, AR, PPARG</td></tr>
+              <tr><td><span class="pill pill-cl">CL4</span></td><td>DNA repair &amp; cell-cycle phosphorus-transfer kinases</td><td>CDK2, CHEK1, PLK1, AURKA, PARP1</td></tr>
+              <tr><td><span class="pill pill-cl">CL5</span></td><td>Neuroactive ligand GPCRs, ionotropic receptors &amp; CNS kinases</td><td>ADRB2, DRD2, GRIA2, ACHE, PRKACA</td></tr>
+              <tr><td><span class="pill pill-cl">CL6</span></td><td>Phase-I xenobiotic/olefinic metabolism &amp; monooxygenases</td><td>CYP3A4, CYP2C9, CYP2D6, MAOB</td></tr>
+              <tr><td><span class="pill pill-cl">CL7</span></td><td>Molecular chaperones &amp; stress serine/threonine kinases</td><td>HSP90AA1, FKBP1A, TBK1, ERN1</td></tr>
+              <tr><td><span class="pill pill-cl">CL8</span></td><td>Complement, coagulation serine proteases &amp; plasma proteins</td><td>F10, F2 (Thrombin), TTR, PIM1</td></tr>
+              <tr><td><span class="pill pill-cl">CL9</span></td><td>Glycolipid catabolism &amp; O-glycosyl hydrolases</td><td>GBA, GLA, GLB1, OGA, CHIT1</td></tr>
+              <tr><td><span class="pill pill-cl">CL10</span></td><td>Other / non-human / orphan Pfam structural pocket families</td><td>Microbial &amp; orphan Pfam folds</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="doc-grid" style="margin-top:1.1rem;">
+        <div class="card-subtle">
+          <h3>3. Therapeutics Data Commons (TDC) 22-Endpoint ADMET Definitions</h3>
+          <p style="margin:0 0 0.5rem; font-size:0.8rem; color:var(--muted);">
+            All 22 endpoints follow exact <a href="https://tdcommons.ai/benchmark/admet_group/overview/" target="_blank" rel="noopener">TDC ADMET Benchmark Group</a> units and label conventions (binary endpoints report predicted positive-class probability <code>0–100%</code>):
+          </p>
+          <ul style="margin:0; padding-left:1.15rem; font-size:0.78rem; color:var(--muted); line-height:1.55;">
+            <li><strong>Absorption (6):</strong> <code>Caco2_Wang</code> (intestinal permeability, log 10<sup>&minus;6</sup> cm/s); <code>HIA_Hou</code> (human intestinal absorption &ge;30% prob); <code>Pgp_Broccatelli</code> (P-glycoprotein efflux inhibition prob); <code>Bioavailability_Ma</code> (oral bioavailability F &ge;20% prob); <code>Lipophilicity_AstraZeneca</code> (octan-1-ol/buffer logD<sub>7.4</sub>); <code>Solubility_AqSolDB</code> (aqueous solubility log S, log mol/L).</li>
+            <li><strong>Distribution (3):</strong> <code>BBB_Martins</code> (blood–brain barrier penetration prob); <code>PPBR_AZ</code> (human plasma protein binding rate, %); <code>VDss_Lombardo</code> (steady-state volume of distribution, L/kg).</li>
+            <li><strong>Metabolism (6):</strong> <code>CYP2C9_Veith</code>, <code>CYP2D6_Veith</code>, <code>CYP3A4_Veith</code> (CYP450 enzyme inhibition prob); <code>CYP2C9_Substrate</code>, <code>CYP2D6_Substrate</code>, <code>CYP3A4_Substrate</code> (CarbonMangels metabolic substrate prob).</li>
+            <li><strong>Excretion (3):</strong> <code>Half_Life_Obach</code> (terminal elimination half-life t<sub>1/2</sub>, hours); <code>Clearance_Hepatocyte_AZ</code> (intrinsic hepatocyte clearance, &mu;L/min/10<sup>6</sup> cells); <code>Clearance_Microsome_AZ</code> (human liver microsomal clearance, mL/min/kg).</li>
+            <li><strong>Toxicity (4):</strong> <code>LD50_Zhu</code> (acute rat oral toxicity, log[1 / (mol/kg)] — higher implies higher acute potency/toxicity); <code>hERG</code> (hERG K<sup>+</sup> channel blocker cardiotoxicity prob); <code>AMES</code> (bacterial mutagenicity prob); <code>DILI</code> (drug-induced liver injury prob).</li>
+          </ul>
+        </div>
+
+        <div class="card-subtle">
+          <h3>4. System Requirements &amp; Local Setup (macOS MPS &amp; Linux CUDA)</h3>
+          <p style="margin:0 0 0.5rem; font-size:0.8rem; color:var(--muted);">
+            <code>OffTarget-MPNN</code> (9.24M parameters, pure PyTorch + RDKit, zero <code>torch_cluster</code> / <code>torch_scatter</code> C++ extensions) runs locally on laptops and workstations:
+          </p>
+          <ul style="margin:0 0 0.6rem; padding-left:1.15rem; font-size:0.78rem; color:var(--muted);">
+            <li><strong>macOS (Apple Silicon M1/M2/M3/M4):</strong> macOS 13+, Python 3.10–3.15, &ge;8 GB unified RAM. Uses Metal Performance Shaders (<code>device=mps</code>, FP32) automatically (~0.15 s/molecule).</li>
+            <li><strong>Linux / WSL2 (NVIDIA GPU or CPU):</strong> Ubuntu 22.04/24.04+, Python 3.10–3.13, &ge;8 GB RAM (&ge;2 GB VRAM for CUDA, e.g., RTX / A100 / Grace-Blackwell GB10). Uses <code>device=cuda</code> automatically (~0.04 s/molecule).</li>
+          </ul>
+          <pre class="code-block"># One-command launch on macOS (MPS/CPU) or Linux (CUDA/CPU):
+chmod +x run_studio.sh
+./run_studio.sh
+
+# Or manual virtual environment setup on Linux CUDA 12.8 / 13.0:
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cu130
+pip install numpy scipy scikit-learn pandas rdkit tqdm &amp;&amp; pip install --no-deps -e .
+python scripts/10_serve_local_web.py --port 8765 --open-browser</pre>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div><strong>OffTarget-MPNN (<code>off_trgt_mpnn</code>)</strong> &bull; MIT Software License &bull; Preliminary Beta (2026)</div>
+      <div>Author: Martin Schwill (<a href="mailto:Schwill84@gmail.com">Schwill84@gmail.com</a>) &bull; ChemRxiv Pre-Review Release</div>
+    </footer>
+  </main>
+
+  <script>
+    const TDC_UNITS = {
+      Caco2_Wang: "log 10⁻⁶ cm/s",
+      HIA_Hou: "P(HIA ≥ 30%)",
+      Pgp_Broccatelli: "P(P-gp inhib.)",
+      Bioavailability_Ma: "P(F ≥ 20%)",
+      Lipophilicity_AstraZeneca: "logD₇.₄",
+      Solubility_AqSolDB: "log mol/L",
+      BBB_Martins: "P(BBB+)",
+      PPBR_AZ: "% bound",
+      VDss_Lombardo: "L/kg",
+      CYP2C9_Veith: "P(inhibitor)",
+      CYP2D6_Veith: "P(inhibitor)",
+      CYP3A4_Veith: "P(inhibitor)",
+      CYP2C9_Substrate_CarbonMangels: "P(substrate)",
+      CYP2D6_Substrate_CarbonMangels: "P(substrate)",
+      CYP3A4_Substrate_CarbonMangels: "P(substrate)",
+      Half_Life_Obach: "hours",
+      Clearance_Hepatocyte_AZ: "µL/min/10⁶",
+      Clearance_Microsome_AZ: "mL/min/kg",
+      LD50_Zhu: "log(1/[mol/kg])",
+      hERG: "P(hERG blocker)",
+      AMES: "P(mutagenic)",
+      DILI: "P(liver injury)"
+    };
+
+    let lastPayload = null;
+
+    async function fetchHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const d = await res.json();
+        document.getElementById('hwBadge').textContent =
+          `${d.device_name} (${d.backend.toUpperCase()}) | ${d.pocket_bank_size} PLINDER Pockets | ${d.checkpoint_name}`;
+      } catch (e) {
+        document.getElementById('hwBadge').textContent = 'Offline / Local server unreachable';
+      }
+    }
+
+    function setPreset(val) {
+      document.getElementById('smilesInput').value = val;
+      runPrediction();
+    }
+
+    function highlightSeqAlignment(mpnnSeq, nativeSeq) {
+      if (!mpnnSeq) return '';
+      let out = '';
+      for (let i = 0; i < mpnnSeq.length; i++) {
+        const ch = mpnnSeq[i];
+        const match = nativeSeq && i < nativeSeq.length && nativeSeq[i] === ch;
+        out += `<span class="${match ? 'aa-match' : 'aa-diff'}">${ch}</span>`;
+      }
+      return out;
+    }
+
+    function potencyPill(pAff, kdUm) {
+      let cls = 'pill-weak';
+      let label = `${kdUm.toFixed(2)} µM`;
+      if (pAff >= 7.0) {
+        cls = 'pill-potent';
+        label = `${(kdUm * 1000).toFixed(1)} nM`;
+      } else if (pAff >= 6.0) {
+        cls = 'pill-mod';
+        label = `${kdUm.toFixed(3)} µM`;
+      }
+      return `<span class="pill ${cls}">pAff ${pAff.toFixed(2)} (~${label})</span>`;
+    }
+
+    function copyFasta(header, mpnnSeq, nativeSeq, btnEl) {
+      const lines = [`>${header}_ProteinMPNN_pocket`, mpnnSeq];
+      if (nativeSeq) {
+        lines.push(`>${header}_Native_PDB_pocket`, nativeSeq);
+      }
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        const prev = btnEl.textContent;
+        btnEl.textContent = 'Copied FASTA!';
+        setTimeout(() => { btnEl.textContent = prev; }, 1600);
+      });
+    }
+
+    async function runPrediction() {
+      const rawText = document.getElementById('smilesInput').value.trim();
+      const errBox = document.getElementById('errorBox');
+      errBox.style.display = 'none';
+      if (!rawText) return;
+
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const topK = parseInt(document.getElementById('topKSelect').value, 10) || 3;
+      const btn = document.getElementById('btnPredict');
+      const status = document.getElementById('statusBar');
+
+      btn.disabled = true;
+      status.textContent = 'Embedding 3D ETKDGv3 conformer(s), running SE(3) QuADMET-Former + Prefix-Causal GPT + Contrastive Similarity-MLP & ProteinMPNN decoder...';
+
+      try {
+        const t0 = performance.now();
+        const resp = await fetch('/api/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ inputs: lines, top_k: topK })
+        });
+        const data = await resp.json();
+        if (!resp.ok || data.error) {
+          throw new Error(data.error || `HTTP ${resp.status}`);
+        }
+        lastPayload = data;
+        renderResults(data.results);
+        const dt = ((performance.now() - t0) / 1000).toFixed(2);
+        status.textContent = `Characterized ${data.results.length} compound(s) in ${dt}s on ${data.device_name}. Remember: exploratory BETA estimates — verify experimentally.`;
+        document.getElementById('btnDownloadJson').style.display = 'inline-block';
+        document.getElementById('btnDownloadCsv').style.display = 'inline-block';
+        document.getElementById('btnPrintPdf').style.display = 'inline-block';
+      } catch (err) {
+        errBox.textContent = `Prediction Error: ${err.message}`;
+        errBox.style.display = 'block';
+        status.textContent = 'Prediction failed.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderResults(results) {
+      const container = document.getElementById('resultsContainer');
+      container.innerHTML = '';
+
+      results.forEach((item, idx) => {
+        const phy = item.physchem || {};
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        // 1. 10-cluster STRING Leiden overview bars (TOP RIGHT)
+        let leidenHtml = '';
+        Object.entries(item.leiden_cluster_profile || {}).forEach(([cid, info]) => {
+          const pct = Math.min(100, Math.max(0.8, info.target_class_probability * 100));
+          leidenHtml += `
+            <div class="bar-row">
+              <div class="bar-label">
+                <span title="${info.description}"><strong>${cid}</strong>: ${(info.description || '').slice(0, 56)}</span>
+                <span style="font-family:var(--mono); color:var(--muted);">${pct.toFixed(1)}% &bull; imputed pAff ${info.imputed_class_pAffinity.toFixed(2)}</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+            </div>`;
+        });
+
+        // 2. 22-Endpoint TDC ADMET Profile (ON TOP)
+        const byCat = {};
+        Object.entries(item.admet_predictions || {}).forEach(([epName, info]) => {
+          if (!byCat[info.category]) byCat[info.category] = [];
+          byCat[info.category].push({ name: epName, ...info });
+        });
+        let admetHtml = '<div class="admet-cats">';
+        ['Absorption', 'Distribution', 'Metabolism', 'Excretion', 'Toxicity'].forEach(cat => {
+          const list = byCat[cat] || [];
+          admetHtml += `<div class="admet-cat-box"><h4>${cat} (${list.length})</h4>`;
+          list.forEach(ep => {
+            const vStr = ep.task_type === 'binary'
+              ? `${(ep.value * 100).toFixed(1)}%`
+              : ep.value.toFixed(3);
+            const unitStr = TDC_UNITS[ep.name] || ep.tdc_metric;
+            admetHtml += `
+              <div class="admet-line">
+                <span><span class="admet-ep-name">${ep.name}</span> <span class="admet-ep-unit">(${unitStr})</span></span>
+                <span class="admet-val">${vStr}</span>
+              </div>`;
+          });
+          admetHtml += `</div>`;
+        });
+        admetHtml += '</div>';
+
+        // 3. Specific Predicted Targets & Pocket Sequences (BELOW)
+        let hitsRows = '';
+        (item.top_off_targets || []).forEach(h => {
+          const alignedMpnn = highlightSeqAlignment(h.proteinmpnn_pocket_sequence, h.native_pocket_sequence);
+          const upLink = (h.uniprot_id && h.uniprot_id !== 'UNKNOWN')
+            ? `<a href="https://www.uniprot.org/uniprotkb/${h.uniprot_id}" target="_blank" rel="noopener">${h.uniprot_id}</a>`
+            : h.uniprot_id;
+          const pdbLink = h.pdb_id
+            ? `<a href="https://www.rcsb.org/structure/${h.pdb_id}" target="_blank" rel="noopener">${h.pdb_id}</a>`
+            : '—';
+          const pfamLink = (h.pfam && h.pfam !== 'UNKNOWN')
+            ? `<a href="https://www.ebi.ac.uk/interpro/entry/pfam/${h.pfam.split(';')[0]}/" target="_blank" rel="noopener">${h.pfam}</a>`
+            : h.pfam;
+          const fastaHdr = `${h.gene_symbol}_${h.uniprot_id}_${h.pdb_id}_${h.leiden_cluster}`.replace(/[^A-Za-z0-9_.-]/g, '_');
+
+          hitsRows += `
+            <tr>
+              <td><strong>#${h.rank}</strong></td>
+              <td>
+                <strong>${h.gene_symbol}</strong>
+                <div style="font-size:0.76rem; color:var(--muted);">UniProt: ${upLink} &bull; Pfam: ${pfamLink} &bull; PDB: ${pdbLink}</div>
+                <div style="font-size:0.76rem; color:var(--subtle); margin-top:0.12rem;">${h.protein_name || h.leiden_description}</div>
+              </td>
+              <td><span class="pill pill-cl" title="${h.leiden_description}">${h.leiden_cluster}</span></td>
+              <td>
+                ${potencyPill(h.predicted_pAffinity, h.estimated_Kd_uM)}
+                <div style="font-size:0.75rem; color:var(--muted); margin-top:0.2rem;">Bind Prob: ${(h.binding_probability * 100).toFixed(1)}% &bull; S<sup>joint</sup>: ${h.joint_similarity_score.toFixed(2)}</div>
+              </td>
+              <td class="seq-mono">
+                <div><strong style="color:var(--subtle);">MPNN :</strong> ${alignedMpnn}</div>
+                <div><strong style="color:var(--subtle);">Native:</strong> ${h.native_pocket_sequence || '—'}</div>
+                <div class="no-print" style="margin-top:0.28rem; display:flex; gap:0.4rem; align-items:center;">
+                  <button class="mini-btn" onclick="copyFasta('${fastaHdr}', '${h.proteinmpnn_pocket_sequence}', '${h.native_pocket_sequence || ''}', this)">Copy FASTA</button>
+                  <a href="https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE=Proteins" target="_blank" rel="noopener" style="font-size:0.73rem;">Open NCBI BLASTp &rarr;</a>
+                </div>
+              </td>
+            </tr>`;
+        });
+
+        card.innerHTML = `
+          <h2>
+            <span>Compound ${idx + 1}: ${item.label || item.canonical_smiles}</span>
+            <span class="pill pill-cl">Semantic Pocket ID [${(item.predicted_semantic_pocket_code || []).join(', ')}]</span>
+          </h2>
+
+          <!-- TOP ROW: 1) SMILES & Structure + 2) Target Cluster Overview -->
+          <div class="top-summary-grid">
+            <div>
+              <div class="svg-box">${item.svg_2d || '<span style="color:#64748b">2D Structure</span>'}</div>
+              <div class="kv-stack">
+                <div class="kv-item"><div class="k">Canonical SMILES</div><div class="v">${item.canonical_smiles}</div></div>
+                <div class="kv-item"><div class="k">InChIKey</div><div class="v">${item.inchikey}</div></div>
+                <div class="kv-item"><div class="k">Physicochemical Descriptors</div><div class="v">MW ${phy.mw || '—'} Da &bull; cLogP ${phy.logp || '—'} &bull; TPSA ${phy.tpsa || '—'} &Aring;&sup2; &bull; QED ${phy.qed || '—'}</div></div>
+                <div class="kv-item"><div class="k">Exploratory De Novo Pocket Motif</div><div class="v" style="color:#15803d;">${item.denovo_proteinmpnn_pocket_motif}</div></div>
+              </div>
+            </div>
+
+            <div class="card-subtle">
+              <h3>Target Profile — 10-Cluster STRING-DB Leiden Functional Overview (<a href="https://string-db.org/" target="_blank" rel="noopener" style="font-weight:400; font-size:0.8rem;">STRING-DB</a> / <a href="https://www.plinder.sh/" target="_blank" rel="noopener" style="font-weight:400; font-size:0.8rem;">PLINDER</a>)</h3>
+              ${leidenHtml}
+            </div>
+          </div>
+
+          <!-- MIDDLE/TOP: 3) 22-Endpoint TDC ADMET Profile Table -->
+          <h3>22-Endpoint Therapeutics Data Commons (TDC) ADMET Profile (<a href="https://tdcommons.ai/benchmark/admet_group/overview/" target="_blank" rel="noopener" style="font-weight:400; font-size:0.8rem;">TDC Definitions</a>)</h3>
+          ${admetHtml}
+
+          <!-- BELOW: 4) Specific Predicted Off-Target Partners & Sequences -->
+          <h3>Specific Predicted 3D Off-Target Interaction Partners &amp; Binding-Pocket Sequences (Green = Conserved MPNN / Native Residue)</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Predicted Target (UniProt / Pfam / PDB)</th>
+                  <th>Leiden</th>
+                  <th>Predicted Potency</th>
+                  <th>3D Pocket Amino-Acid Sequences (ProteinMPNN &amp; Native)</th>
+                </tr>
+              </thead>
+              <tbody>${hitsRows}</tbody>
+            </table>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function downloadJSON() {
+      if (!lastPayload) return;
+      const blob = new Blob([JSON.stringify(lastPayload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'off_trgt_mpnn_predictions.json';
+      a.click();
+    }
+
+    function downloadCSV() {
+      if (!lastPayload || !lastPayload.results) return;
+      const headers = ['label', 'canonical_smiles', 'inchikey', 'denovo_motif', 'top1_gene', 'top1_uniprot', 'top1_leiden', 'top1_pAffinity', 'top1_Kd_uM', 'top1_mpnn_seq', 'hERG_prob', 'CYP3A4_Veith_prob', 'BBB_Martins_prob', 'Pgp_prob', 'Solubility_AqSolDB', 'Caco2_Wang'];
+      const rows = [headers.join(',')];
+      lastPayload.results.forEach(r => {
+        const t1 = (r.top_off_targets && r.top_off_targets[0]) || {};
+        const adm = r.admet_predictions || {};
+        const gv = k => (adm[k] ? adm[k].value : '');
+        rows.push([
+          `"${(r.label || '').replace(/"/g, '""')}"`,
+          `"${r.canonical_smiles}"`,
+          r.inchikey,
+          r.denovo_proteinmpnn_pocket_motif,
+          t1.gene_symbol || '',
+          t1.uniprot_id || '',
+          t1.leiden_cluster || '',
+          t1.predicted_pAffinity || '',
+          t1.estimated_Kd_uM || '',
+          t1.proteinmpnn_pocket_sequence || '',
+          gv('hERG'),
+          gv('CYP3A4_Veith'),
+          gv('BBB_Martins'),
+          gv('Pgp_Broccatelli'),
+          gv('Solubility_AqSolDB'),
+          gv('Caco2_Wang')
+        ].join(','));
+      });
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'off_trgt_mpnn_summary.csv';
+      a.click();
+    }
+
+    fetchHealth();
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "experiment_name": "off_trgt_mpnn_mac_mps_verification",
+  "device": "auto",
+  "enable_amp": false,
+  "num_confs": 1,
+  "plinder_max_per_cluster": 120,
+  "model": {
+    "d_model": 256,
+    "n_gpt_layers": 4,
+    "n_heads": 8,
+    "dropout": 0.10,
+    "num_global_fp_tokens": 4,
+    "max_atom_tokens": 80,
+    "max_pocket_seq_len": 32,
+    "prototype_bank_size": 100
+  },
+  "training": {
+    "seeds": [1, 2, 3, 4, 5],
+    "batch_size": 24,
+    "plinder_fraction": 0.50,
+    "epochs": 4,
+    "warmup_frozen_epochs": 2,
+    "steps_per_epoch": 30,
+    "lr": 5.0e-4,
+    "backbone_lr_mult": 0.10,
+    "weight_decay": 1.0e-2,
+    "grad_clip": 1.0,
+    "num_workers": 0
+  }
+}
