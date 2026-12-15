@@ -7,13 +7,17 @@
 **Exploratory off-target prediction for small molecule compounds for human safety prediction in SE(3) Equivariant MPNN Transformer**  
 **Author:** Martin Schwill (`Schwill84@gmail.com`) · 2026 · **License:** MIT
 
-> **Preliminary Beta / Pre-Review Caution:** This repository accompanies our pre-review **ChemRxiv** submission (`[CHEMRXIV_DOI]`). Computational off-target, pocket sequence, affinity, and ADMET predictions are exploratory research outputs and should be interpreted with caution alongside experimental assays.
+[ChemRxiv preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014011/v1) (pre-review, December 2026)
 
-* **ChemRxiv Preprint:** [ChemRxiv-Preprint (DOI 10.26434/chemrxiv.15014011/v1)](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014011/v1)
-* **Hugging Face 5-Seed Model Weights & Pocket Bank:** [**off_trgt_mpnn auf Hugging Face**](https://huggingface.co/MartinSchwill84/off_trgt_mpnn)
-* **Zenodo Standalone Local HTML Studio (macOS MPS & Linux CUDA):** [**Zenodo-Archiv** doi.org/10.5281/zenodo.25151781](https://zenodo.org/records/25151781)
+## Author
 
-[Support my work on Ko-fi](https://ko-fi.com/martinschwill84)
+Martin Schwill · [Schwill84@gmail.com](mailto:Schwill84@gmail.com) · December 2026
+
+## Links
+
+- **Code repository (MIT):** [Source code on GitHub](https://github.com/MartinSchwill84/off_trgt_mpnn)
+- **Archive:** [Zenodo record 25151781](https://zenodo.org/records/25151781)
+- **Support:** [Ko-fi](https://ko-fi.com/martinschwill84)
 
 ---
 
