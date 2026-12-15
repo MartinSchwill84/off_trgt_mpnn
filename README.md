@@ -13,6 +13,8 @@
 * **Hugging Face 5-Seed Model Weights & Pocket Bank:** [**off_trgt_mpnn auf Hugging Face**](https://huggingface.co/MartinSchwill84/off_trgt_mpnn)
 * **Zenodo Standalone Local HTML Studio (macOS MPS & Linux CUDA):** [**Zenodo-Archiv** doi.org/10.5281/zenodo.25151781](https://zenodo.org/records/25151781)
 
+[Support my work on Ko-fi](https://ko-fi.com/martinschwill84)
+
 ---
 
 ## Architecture Overview
