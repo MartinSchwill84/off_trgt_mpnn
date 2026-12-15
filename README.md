@@ -9,7 +9,7 @@
 
 > **Preliminary Beta / Pre-Review Caution:** This repository accompanies our pre-review **ChemRxiv** submission (`[CHEMRXIV_DOI]`). Computational off-target, pocket sequence, affinity, and ADMET predictions are exploratory research outputs and should be interpreted with caution alongside experimental assays.
 
-* **ChemRxiv Preprint:** `[CHEMRXIV_DOI]`
+* **ChemRxiv Preprint:** [ChemRxiv-Preprint (DOI 10.26434/chemrxiv.15014011/v1)](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014011/v1)
 * **Hugging Face 5-Seed Model Weights & Pocket Bank:** [**off_trgt_mpnn auf Hugging Face**](https://huggingface.co/MartinSchwill84/off_trgt_mpnn)
 * **Zenodo Standalone Local HTML Studio (macOS MPS & Linux CUDA):** [**Zenodo-Archiv** doi.org/10.5281/zenodo.25151781](https://zenodo.org/records/25151781)
 
