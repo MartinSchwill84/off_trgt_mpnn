@@ -16,6 +16,7 @@ Martin Schwill · [Schwill84@gmail.com](mailto:Schwill84@gmail.com) · December 
 ## Links
 
 - **Code repository (MIT):** [Source code on GitHub](https://github.com/MartinSchwill84/off_trgt_mpnn)
+- **Model weights (MIT):** [Pretrained weights on Hugging Face](https://huggingface.co/MartinSchwill84/off_trgt_mpnn)
 - **Zenodo Standalone HTML Local Studio Release:** [Zenodo record 25151781](https://zenodo.org/records/25151781)
 - **Support:** [Ko-fi](https://ko-fi.com/martinschwill84)
 
