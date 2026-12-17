@@ -9,6 +9,24 @@
 
 [ChemRxiv preprint](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014011/v1) (pre-review, December 2026)
 
+<p align="center">
+  <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014011/v1">
+    <img src="https://img.shields.io/badge/ChemRxiv-10.26434%2Fchemrxiv.15014011-B31B1B?style=flat" alt="ChemRxiv Preprint" />
+  </a>
+  <a href="https://zenodo.org/records/25151781">
+    <img src="https://img.shields.io/badge/Zenodo-25151781-024D88?style=flat&logo=zenodo&logoColor=white" alt="Zenodo Record" />
+  </a>
+  <a href="https://huggingface.co/MartinSchwill84/off_trgt_mpnn">
+    <img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-off__trgt__mpnn-FFD21E?style=flat" alt="Hugging Face" />
+  </a>
+  <a href="https://github.com/MartinSchwill84/off_trgt_mpnn/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-blue?style=flat" alt="License: MIT" />
+  </a>
+  <a href="https://ko-fi.com/martinschwill84">
+    <img src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat&logo=ko-fi&logoColor=white" alt="Ko-fi" />
+  </a>
+</p>
+
 ## Author
 
 Martin Schwill · [Schwill84@gmail.com](mailto:Schwill84@gmail.com) · December 2026
