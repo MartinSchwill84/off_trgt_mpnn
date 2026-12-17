@@ -62,7 +62,7 @@ pip install --no-deps -e .
 
 ### 2. Fetch Trained Checkpoints & Pocket Bank from Hugging Face Hub
 ```bash
-python scripts/download_hf_weights.py --repo-id <your-hf-org>/off-trgt-mpnn-v0.1-beta
+python scripts/download_hf_weights.py --repo-id MartinSchwill84/off_trgt_mpnn
 ```
 
 ### 3. Launch White-Theme Local HTML Research Studio or CLI
