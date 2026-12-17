@@ -88,4 +88,4 @@ python scripts/05_predict_smiles.py --smiles "Nc1cc(Cl)c(S(N)(=O)=O)cc1S(N)(=O)=
 
 ## Citation
 If you use `off_trgt_mpnn`, please cite:
-> Schwill, M. (2026). *Exploratory off-target prediction for small molecule compounds for human safety prediction in SE(3) Equivariant MPNN Transformer.* ChemRxiv Preprint (`[CHEMRXIV_DOI]`).
+> Schwill, M. (2026). *Exploratory off-target prediction for small molecule compounds for human safety prediction in SE(3) Equivariant MPNN Transformer.* ChemRxiv Preprint (`[[CHEMRXIV_DOI](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014011/v1)]`).
