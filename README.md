@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/off_trgt_mpnn_logo.jpeg" alt="OffTarget-MPNN Logo" width="160" />
+  <img src="assets/off_trgt_mpnn_logo.png" alt="OffTarget-MPNN Logo" width="160" />
 </p>
 
 # OffTarget-MPNN (`off_trgt_mpnn`)
