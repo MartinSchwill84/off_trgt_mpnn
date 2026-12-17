@@ -2,7 +2,7 @@
   <img src="assets/off_trgt_mpnn_logo.jpeg" alt="OffTarget-MPNN Logo" width="160" />
 </p>
 
-# OffTarget-MPNN (`off_trgt_mpnn`) — Preliminary Beta (`v0.1.0-beta`)
+# OffTarget-MPNN (`off_trgt_mpnn`)
 
 **Exploratory off-target prediction for small molecule compounds for human safety prediction in SE(3) Equivariant MPNN Transformer**  
 **Author:** Martin Schwill (`Schwill84@gmail.com`) · 2026 · **License:** MIT
